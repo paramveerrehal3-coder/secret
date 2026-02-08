@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>For Rajpreet ❤️ - Will You Be My Valentine?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --primary-pink: #ff4d8d;
+            --light-pink: #ffb6c1;
+            --dark-pink: #ff1493;
+            --soft-red: #ff6b6b;
+            --white: #ffffff;
+            --off-white: #fffafa;
+            --light-gradient: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            --heart-gradient: linear-gradient(135deg, var(--primary-pink), var(--soft-red));
+            --card-shadow: 0 10px 30px rgba(255, 77, 141, 0.15);
+            --mobile-card-shadow: 0 8px 20px rgba(255, 77, 141, 0.15);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--light-gradient);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* Responsive Container */
+        .responsive-container {
+            width: 100%;
+            max-width: 1000px;
+            min-height: 600px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            box-shadow: var(--card-shadow);
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header - Responsive */
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-top: 10px;
+            flex-shrink: 0;
+        }
+
+        .header h1 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--primary-pink);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            line-height: 1.2;
+        }
+
+        .subtext {
+            font-size: 1.2rem;
+            color: #666;
+            margin-top: 10px;
+            font-weight: 300;
+        }
+
+        /* Content Area - Responsive */
+        .content-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Screen Styling */
+        .screen {
+            display: none;
+            width: 100%;
+            max-width: 700px;
+            text-align: center;
+            animation: fadeIn 0.6s ease-out;
+            padding: 10px;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Question Styling */
+        .question {
+            color: var(--dark-pink);
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 40px;
+            padding: 0 10px;
+        }
+
+        /* Options Container - Responsive Layout */
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Option Styling */
+        .option {
+            background: var(--off-white);
+            border: 2px solid var(--light-pink);
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            color: #555;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            box-shadow: var(--mobile-card-shadow);
+        }
+
+        .option:hover, .option:focus {
+            background: var(--heart-gradient);
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(255, 77, 141, 0.25);
+            border-color: var(--primary-pink);
+        }
+
+        .option:active {
+            transform: translateY(-2px);
+        }
+
+        /* Button Styling */
+        .btn {
+            background: var(--heart-gradient);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 16px 40px;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            margin-top: 20px;
+            box-shadow: 0 8px 20px rgba(255, 77, 141, 0.3);
+            width: auto;
+            min-width: 200px;
+        }
+
+        .btn:hover, .btn:focus {
+            transform: scale(1.05);
+            box-shadow: 0 12px 25px rgba(255, 77, 141, 0.4);
+        }
+
+        /* Response Message */
+        .response-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 255, 255, 0.98);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+            display: none;
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            animation: popIn 0.5s ease-out;
+        }
+
+        .response-message.active {
+            display: block;
+        }
+
+        .response-text {
+            font-size: 1.8rem;
+            color: var(--primary-pink);
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.7); }
+            80% { transform: translate(-50%, -50%) scale(1.05); }
+            100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+
+        /* Final Celebration Screen */
+        #final-screen {
+            padding-top: 20px;
+        }
+
+        .celebration-title {
+            font-family: 'Dancing Script', cursive;
+            color: var(--primary-pink);
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            line-height: 1.2;
+        }
+
+        .message {
+            font-size: 1.5rem;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            padding: 0 15px;
+        }
+
+        /* Hearts Container */
+        .hearts-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            color: var(--primary-pink);
+            font-size: 24px;
+            opacity: 0;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                top: 100%;
+                opacity: 0;
+            }
+        }
+
+        /* Music Player */
+        .music-player {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 10;
+        }
+
+        .music-btn {
+            background: var(--heart-gradient);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 55px;
+            height: 55px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .music-btn:hover, .music-btn:focus {
+            transform: scale(1.1);
+        }
+
+        /* Progress Indicator */
+        .progress {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 40px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--light-pink);
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background-color: var(--primary-pink);
+            transform: scale(1.3);
+        }
+
+        /* Navigation Arrows for Desktop */
+        .nav-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--heart-gradient);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+            z-index: 5;
+            transition: all 0.3s ease;
+        }
+
+        .nav-arrow:hover {
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .nav-arrow.prev {
+            left: 15px;
+        }
+
+        .nav-arrow.next {
+            right: 15px;
+        }
+
+        /* Swipe Hint for Mobile */
+        .swipe-hint {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            color: #999;
+            font-size: 0.9rem;
+            display: none;
+            animation: pulseHint 2s infinite;
+            padding: 0 20px;
+        }
+
+        @keyframes pulseHint {
+            0% { opacity: 0.5; }
+            50% { opacity: 1; }
+            100% { opacity: 0.5; }
+        }
+
+        /* Heartbeat Animation */
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .heartbeat {
+            animation: heartbeat 1.5s infinite;
+            display: inline-block;
+        }
+
+        /* ========== RESPONSIVE BREAKPOINTS ========== */
+
+        /* Mobile Devices (up to 767px) */
+        @media (max-width: 767px) {
+            body {
+                padding: 10px;
+            }
+            
+            .responsive-container {
+                padding: 20px 15px;
+                min-height: 500px;
+                border-radius: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .subtext {
+                font-size: 1.1rem;
+            }
+            
+            .question {
+                font-size: 1.5rem;
+                margin-bottom: 30px;
+            }
+            
+            .option {
+                font-size: 1.2rem;
+                padding: 18px 15px;
+                border-radius: 12px;
+            }
+            
+            .btn {
+                padding: 15px 35px;
+                font-size: 1.2rem;
+                min-width: 180px;
+            }
+            
+            .celebration-title {
+                font-size: 2.8rem;
+            }
+            
+            .message {
+                font-size: 1.3rem;
+            }
+            
+            .response-text {
+                font-size: 1.6rem;
+            }
+            
+            .music-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 1.3rem;
+            }
+            
+            .swipe-hint {
+                display: block;
+            }
+            
+            /* Hide navigation arrows on mobile */
+            .nav-arrow {
+                display: none;
+            }
+        }
+
+        /* Tablet Devices (768px to 1023px) */
+        @media (min-width: 768px) and (max-width: 1023px) {
+            .header h1 {
+                font-size: 3.2rem;
+            }
+            
+            .question {
+                font-size: 1.8rem;
+            }
+            
+            .option {
+                font-size: 1.3rem;
+            }
+            
+            .celebration-title {
+                font-size: 3.5rem;
+            }
+            
+            /* Show navigation arrows on tablet */
+            .nav-arrow {
+                display: flex;
+            }
+            
+            .swipe-hint {
+                display: none;
+            }
+        }
+
+        /* Desktop Devices (1024px and above) */
+        @media (min-width: 1024px) {
+            .header h1 {
+                font-size: 3.8rem;
+            }
+            
+            .question {
+                font-size: 2rem;
+                margin-bottom: 50px;
+            }
+            
+            .options-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 25px;
+            }
+            
+            .option {
+                font-size: 1.4rem;
+                padding: 25px 20px;
+                min-height: 100px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            
+            .celebration-title {
+                font-size: 4rem;
+            }
+            
+            .message {
+                font-size: 1.8rem;
+                max-width: 800px;
+            }
+            
+            /* Show navigation arrows on desktop */
+            .nav-arrow {
+                display: flex;
+            }
+            
+            .swipe-hint {
+                display: none;
+            }
+            
+            /* Adjust layout for question 5 on desktop */
+            #question-5 .options-container {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* Large Desktop Screens */
+        @media (min-width: 1200px) {
+            .responsive-container {
+                max-width: 1100px;
+                padding: 40px;
+            }
+            
+            .question {
+                font-size: 2.2rem;
+            }
+            
+            .options-container {
+                max-width: 800px;
+            }
+        }
+
+        /* Small Mobile Devices (up to 480px) */
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .question {
+                font-size: 1.3rem;
+                margin-bottom: 25px;
+            }
+            
+            .option {
+                font-size: 1.1rem;
+                padding: 16px 12px;
+            }
+            
+            .btn {
+                padding: 14px 30px;
+                font-size: 1.1rem;
+                min-width: 160px;
+            }
+            
+            .celebration-title {
+                font-size: 2.5rem;
+            }
+            
+            .message {
+                font-size: 1.2rem;
+            }
+            
+            .response-text {
+                font-size: 1.4rem;
+            }
+        }
+
+        /* Handle Very Tall Screens */
+        @media (min-height: 900px) {
+            .responsive-container {
+                min-height: 700px;
+            }
+            
+            .content-area {
+                justify-content: center;
+            }
+        }
+
+        /* Handle Landscape Orientation on Mobile */
+        @media (max-height: 600px) and (orientation: landscape) {
+            .responsive-container {
+                min-height: 400px;
+                padding: 15px;
+            }
+            
+            .header {
+                margin-bottom: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .question {
+                font-size: 1.3rem;
+                margin-bottom: 15px;
+            }
+            
+            .options-container {
+                gap: 10px;
+            }
+            
+            .option {
+                padding: 12px 10px;
+                font-size: 1rem;
+            }
+            
+            .btn {
+                padding: 10px 25px;
+                font-size: 1rem;
+                margin-top: 10px;
+            }
+            
+            .progress {
+                margin-top: 15px;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+            }
+            
+            .responsive-container {
+                box-shadow: none;
+                border: 2px solid var(--light-pink);
+            }
+            
+            .music-player, .nav-arrow, .swipe-hint, .hearts-container {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Responsive Container -->
+    <div class="responsive-container">
+        <!-- Music Player -->
+        <div class="music-player">
+            <button class="music-btn" id="music-toggle" aria-label="Toggle music">
+                <i class="fas fa-music"></i>
+            </button>
+        </div>
+
+        <!-- Navigation Arrows for Desktop/Tablet -->
+        <button class="nav-arrow prev" id="prev-btn" aria-label="Previous question">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        
+        <button class="nav-arrow next" id="next-btn" aria-label="Next question">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+
+        <!-- Header -->
+        <div class="header">
+            <h1 id="header-title">Hey Rajpreet ❤️</h1>
+            <p class="subtext" id="header-subtitle">I made something special for you, baby...</p>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content-area">
+            <!-- Landing Screen -->
+            <div class="screen active" id="landing-screen">
+                <h2 class="question">Just answer a few questions, okay baby? 🥹</h2>
+                <button class="btn" id="start-btn">Start 💖</button>
+                <div class="swipe-hint">Swipe or tap to navigate</div>
+            </div>
+
+            <!-- Question Screens -->
+            <div class="screen" id="question-1">
+                <h2 class="question">How much do you love me, baby? 💕</h2>
+                <div class="options-container">
+                    <div class="option" data-next="question-2">A) A lot ❤️</div>
+                    <div class="option" data-next="question-2">B) TOO much 🥰</div>
+                    <div class="option" data-next="question-2">C) Infinite ♾️</div>
+                </div>
+                <div class="swipe-hint">Swipe or tap to navigate</div>
+            </div>
+
+            <div class="screen" id="question-2">
+                <h2 class="question">Who is your favorite person in the whole world, Rajpreet? 😘</h2>
+                <div class="options-container">
+                    <div class="option" data-next="question-3">A) You, baby ❤️</div>
+                    <div class="option" data-next="question-3">B) My favorite human 🥹</div>
+                    <div class="option" data-next="question-3">C) Obviously you 😌</div>
+                </div>
+                <div class="swipe-hint">Swipe or tap to navigate</div>
+            </div>
+
+            <div class="screen" id="question-3">
+                <h2 class="question">Would you choose me again, baby? 💫</h2>
+                <div class="options-container">
+                    <div class="option" data-next="question-4">A) Yes, always 💖</div>
+                    <div class="option" data-next="question-4">B) In every lifetime ♾️</div>
+                    <div class="option" data-next="question-4">C) Forever and ever 😘</div>
+                </div>
+                <div class="swipe-hint">Swipe or tap to navigate</div>
+            </div>
+
+            <div class="screen" id="question-4">
+                <h2 class="question">What happens when I ask you something important, baby? 😏</h2>
+                <div class="options-container">
+                    <div class="option" data-next="question-5">A) You say yes ❤️</div>
+                    <div class="option" data-next="question-5">B) You smile and say yes 🥰</div>
+                    <div class="option" data-next="question-5">C) You already know the answer 😌</div>
+                </div>
+                <div class="swipe-hint">Swipe or tap to navigate</div>
+            </div>
+
+            <div class="screen" id="question-5">
+                <h2 class="question">Rajpreet, baby… will you be my Valentine forever? ❤️💍</h2>
+                <div class="options-container">
+                    <div class="option" data-next="final-screen">YES ❤️</div>
+                    <div class="option" data-next="final-screen">YES BABY 💘</div>
+                    <div class="option" data-next="final-screen">OF COURSE 😭❤️</div>
+                </div>
+                <div class="swipe-hint">Swipe or tap to navigate</div>
+                <div id="playful-no-container" style="margin-top: 20px;"></div>
+            </div>
+
+            <!-- Final Celebration Screen -->
+            <div class="screen" id="final-screen">
+                <h1 class="celebration-title">YAY!!! Rajpreet said YES 😭❤️</h1>
+                <p class="message">You're officially my Valentine forever, baby 💖<br>I love you more than words can explain.</p>
+                <div class="heartbeat" style="font-size: 3.5rem; margin-bottom: 25px;">❤️</div>
+                <button class="btn" id="restart-btn">Start Over 💕</button>
+            </div>
+
+            <!-- Progress Dots -->
+            <div class="progress" id="progress-dots"></div>
+        </div>
+
+        <!-- Hearts Container -->
+        <div class="hearts-container" id="hearts-container"></div>
+    </div>
+
+    <!-- Response Message -->
+    <div class="response-message" id="response-message">
+        <p class="response-text" id="response-text">Aww baby 🥹❤️</p>
+        <button class="btn" id="continue-btn">Continue 💖</button>
+    </div>
+
+    <!-- Background Music -->
+    <audio id="bg-music" loop preload="auto">
+        <!-- This is a placeholder - replace with your own romantic music -->
+        <source src="https://assets.mixkit.co/music/preview/mixkit-romantic-sunset-687.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script>
+        // Universal JavaScript for both mobile and desktop
+        document.addEventListener('DOMContentLoaded', function() {
+            // DOM Elements
+            const startBtn = document.getElementById('start-btn');
+            const screens = document.querySelectorAll('.screen');
+            const options = document.querySelectorAll('.option');
+            const responseMessage = document.getElementById('response-message');
+            const responseText = document.getElementById('response-text');
+            const continueBtn = document.getElementById('continue-btn');
+            const musicToggle = document.getElementById('music-toggle');
+            const bgMusic = document.getElementById('bg-music');
+            const heartsContainer = document.getElementById('hearts-container');
+            const progressDots = document.getElementById('progress-dots');
+            const restartBtn = document.getElementById('restart-btn');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const playfulNoContainer = document.getElementById('playful-no-container');
+            const headerTitle = document.getElementById('header-title');
+            const headerSubtitle = document.getElementById('header-subtitle');
+            
+            // Variables
+            let currentScreenIndex = 0;
+            let isMusicPlaying = false;
+            let touchStartX = 0;
+            let touchEndX = 0;
+            
+            const screenIds = [
+                'landing-screen',
+                'question-1',
+                'question-2',
+                'question-3',
+                'question-4',
+                'question-5',
+                'final-screen'
+            ];
+            
+            const responseMessages = [
+                "Aww baby 🥹❤️",
+                "You're making my heart melt 💕",
+                "I knew it, Rajpreet 😘",
+                "My heart is smiling 🥰",
+                "You're perfect, baby ❤️",
+                "I love you so much 💘",
+                "That's my girl! 💖",
+                "You always know what to say 😍"
+            ];
+            
+            // Initialize the application
+            function init() {
+                createProgressDots();
+                updateNavigationButtons();
+                setupEventListeners();
+                updateHeaderForScreen('landing-screen');
+                
+                // Check if on mobile and add touch events
+                if (isMobileDevice()) {
+                    setupTouchEvents();
+                }
+                
+                // Add playful "no" option
+                setTimeout(addPlayfulNoOption, 1000);
+            }
+            
+            // Check if device is mobile
+            function isMobileDevice() {
+                return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || 
+                       window.innerWidth <= 768;
+            }
+            
+            // Create progress dots
+            function createProgressDots() {
+                progressDots.innerHTML = '';
+                for (let i = 0; i < screenIds.length - 1; i++) {
+                    const dot = document.createElement('div');
+                    dot.className = 'dot';
+                    dot.dataset.screenIndex = i;
+                    dot.addEventListener('click', () => {
+                        if (i <= currentScreenIndex) {
+                            changeScreen(screenIds[i + 1]);
+                        }
+                    });
+                    progressDots.appendChild(dot);
+                }
+                updateProgressDots();
+            }
+            
+            // Update progress dots
+            function updateProgressDots() {
+                const dots = document.querySelectorAll('.dot');
+                dots.forEach((dot, index) => {
+                    if (index < currentScreenIndex) {
+                        dot.classList.add('active');
+                    } else {
+                        dot.classList.remove('active');
+                    }
+                });
+            }
+            
+            // Update navigation buttons visibility
+            function updateNavigationButtons() {
+                // Show/hide prev button
+                if (currentScreenIndex > 0 && currentScreenIndex < screenIds.length - 1) {
+                    prevBtn.style.display = 'flex';
+                } else {
+                    prevBtn.style.display = 'none';
+                }
+                
+                // Show/hide next button (only on question screens)
+                if (currentScreenIndex > 0 && currentScreenIndex < screenIds.length - 1) {
+                    nextBtn.style.display = 'flex';
+                } else {
+                    nextBtn.style.display = 'none';
+                }
+            }
+            
+            // Change screen with animation
+            function changeScreen(screenId) {
+                // Don't change if already on this screen
+                if (document.getElementById(screenId).classList.contains('active')) return;
+                
+                // Hide all screens
+                screens.forEach(screen => {
+                    screen.classList.remove('active');
+                });
+                
+                // Show target screen
+                const targetScreen = document.getElementById(screenId);
+                targetScreen.classList.add('active');
+                
+                // Update current screen index
+                currentScreenIndex = screenIds.indexOf(screenId);
+                
+                // Update UI elements
+                updateProgressDots();
+                updateNavigationButtons();
+                updateHeaderForScreen(screenId);
+                
+                // Special handling for final screen
+                if (screenId === 'final-screen') {
+                    createHeartRain();
+                    playCelebrationMusic();
+                }
+                
+                // Add playful no to question 5
+                if (screenId === 'question-5') {
+                    setTimeout(addPlayfulNoOption, 300);
+                }
+            }
+            
+            // Update header based on screen
+            function updateHeaderForScreen(screenId) {
+                if (screenId === 'landing-screen') {
+                    headerTitle.textContent = "Hey Rajpreet ❤️";
+                    headerSubtitle.textContent = "I made something special for you, baby...";
+                } else if (screenId === 'final-screen') {
+                    headerTitle.textContent = "She Said YES! 💖";
+                    headerSubtitle.textContent = "Rajpreet is my Valentine forever";
+                } else {
+                    headerTitle.textContent = "For Rajpreet ❤️";
+                    headerSubtitle.textContent = `Question ${currentScreenIndex} of ${screenIds.length - 2}`;
+                }
+            }
+            
+            // Show response message
+            function showResponseMessage() {
+                const randomIndex = Math.floor(Math.random() * responseMessages.length);
+                responseText.textContent = responseMessages[randomIndex];
+                responseMessage.classList.add('active');
+                
+                // Add haptic feedback on mobile devices
+                if (navigator.vibrate && isMobileDevice()) {
+                    navigator.vibrate(50);
+                }
+            }
+            
+            // Create heart rain animation
+            function createHeartRain() {
+                heartsContainer.innerHTML = '';
+                
+                // Adjust number of hearts based on screen size
+                const heartCount = window.innerWidth < 768 ? 40 : 60;
+                
+                for (let i = 0; i < heartCount; i++) {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.innerHTML = '❤️';
+                    
+                    // Random properties
+                    const size = Math.random() * 30 + 20;
+                    const left = Math.random() * 100;
+                    const duration = Math.random() * 5 + 5;
+                    const delay = Math.random() * 5;
+                    const opacity = Math.random() * 0.7 + 0.3;
+                    
+                    heart.style.fontSize = `${size}px`;
+                    heart.style.left = `${left}%`;
+                    heart.style.animationDuration = `${duration}s`;
+                    heart.style.animationDelay = `${delay}s`;
+                    heart.style.opacity = opacity;
+                    
+                    heartsContainer.appendChild(heart);
+                }
+                
+                // Add some confetti
+                createConfetti();
+            }
+            
+            // Create confetti
+            function createConfetti() {
+                const colors = ['#ff4d8d', '#ff1493', '#ff6b6b', '#ffb6c1', '#ffafbd'];
+                const confettiCount = window.innerWidth < 768 ? 30 : 50;
+                
+                for (let i = 0; i < confettiCount; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'heart';
+                    confetti.innerHTML = Math.random() > 0.5 ? '✨' : '💫';
+                    
+                    // Random properties
+                    const size = Math.random() * 20 + 15;
+                    const left = Math.random() * 100;
+                    const duration = Math.random() * 4 + 3;
+                    const delay = Math.random() * 4;
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    
+                    confetti.style.fontSize = `${size}px`;
+                    confetti.style.left = `${left}%`;
+                    confetti.style.animationDuration = `${duration}s`;
+                    confetti.style.animationDelay = `${delay}s`;
+                    confetti.style.color = color;
+                    
+                    heartsContainer.appendChild(confetti);
+                }
+            }
+            
+            // Play celebration music
+            function playCelebrationMusic() {
+                if (!isMusicPlaying) {
+                    bgMusic.play().catch(e => {
+                        console.log("Autoplay prevented. User interaction required.");
+                    });
+                    isMusicPlaying = true;
+                    musicToggle.innerHTML = '<i class="fas fa-volume-up"></i>';
+                }
+            }
+            
+            // Add playful "no" option
+            function addPlayfulNoOption() {
+                if (!playfulNoContainer) return;
+                
+                playfulNoContainer.innerHTML = '';
+                
+                const playfulNo = document.createElement('div');
+                playfulNo.className = 'option';
+                playfulNo.textContent = 'No 😏';
+                playfulNo.style.backgroundColor = '#f8f8f8';
+                playfulNo.style.borderColor = '#ddd';
+                playfulNo.style.color = '#888';
+                playfulNo.style.position = 'relative';
+                playfulNo.style.marginTop = '10px';
+                
+                // Make it move on hover/touch
+                playfulNo.addEventListener('mouseover', function() {
+                    if (!isMobileDevice()) {
+                        const x = Math.random() * 100 - 50;
+                        const y = Math.random() * 50 - 25;
+                        this.style.transform = `translate(${x}px, ${y}px)`;
+                    }
+                });
+                
+                playfulNo.addEventListener('touchstart', function(e) {
+                    e.preventDefault();
+                    const x = Math.random() * 100 - 50;
+                    const y = Math.random() * 50 - 25;
+                    this.style.transform = `translate(${x}px, ${y}px)`;
+                    
+                    // Also hide it temporarily
+                    setTimeout(() => {
+                        this.style.opacity = '0';
+                        setTimeout(() => {
+                            this.style.opacity = '1';
+                            this.style.transform = 'translate(0, 0)';
+                        }, 500);
+                    }, 300);
+                });
+                
+                playfulNo.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    // Just move it again instead of doing anything
+                    const x = Math.random() * 100 - 50;
+                    const y = Math.random() * 50 - 25;
+                    this.style.transform = `translate(${x}px, ${y}px)`;
+                });
+                
+                playfulNoContainer.appendChild(playfulNo);
+            }
+            
+            // Setup touch events for mobile swiping
+            function setupTouchEvents() {
+                const contentArea = document.querySelector('.content-area');
+                
+                contentArea.addEventListener('touchstart', (e) => {
+                    touchStartX = e.changedTouches[0].screenX;
+                });
+                
+                contentArea.addEventListener('touchend', (e) => {
+                    touchEndX = e.changedTouches[0].screenX;
+                    handleSwipe();
+                });
+            }
+            
+            // Handle swipe gestures
+            function handleSwipe() {
+                const swipeThreshold = 50;
+                const swipeDistance = touchEndX - touchStartX;
+                
+                // Swipe left (next)
+                if (swipeDistance < -swipeThreshold && currentScreenIndex < screenIds.length - 1) {
+                    const nextScreen = screenIds[currentScreenIndex + 1];
+                    changeScreen(nextScreen);
+                }
+                // Swipe right (previous) - only allow on question screens
+                else if (swipeDistance > swipeThreshold && currentScreenIndex > 1) {
+                    const prevScreen = screenIds[currentScreenIndex - 1];
+                    changeScreen(prevScreen);
+                }
+            }
+            
+            // Setup event listeners
+            function setupEventListeners() {
+                // Start button
+                startBtn.addEventListener('click', () => {
+                    changeScreen('question-1');
+                });
+                
+                // Option buttons
+                options.forEach(option => {
+                    option.addEventListener('click', function() {
+                        const nextScreen = this.dataset.next;
+                        
+                        // Show response message
+                        showResponseMessage();
+                        
+                        // Set up continue button
+                        continueBtn.onclick = () => {
+                            responseMessage.classList.remove('active');
+                            changeScreen(nextScreen);
+                        };
+                    });
+                });
+                
+                // Continue button
+                continueBtn.addEventListener('click', () => {
+                    responseMessage.classList.remove('active');
+                });
+                
+                // Music toggle
+                musicToggle.addEventListener('click', () => {
+                    if (isMusicPlaying) {
+                        bgMusic.pause();
+                        musicToggle.innerHTML = '<i class="fas fa-music"></i>';
+                    } else {
+                        bgMusic.play().catch(e => {
+                            console.log("Music play failed. User interaction might be required.");
+                        });
+                        musicToggle.innerHTML = '<i class="fas fa-volume-up"></i>';
+                    }
+                    isMusicPlaying = !isMusicPlaying;
+                });
+                
+                // Restart button
+                restartBtn.addEventListener('click', () => {
+                    changeScreen('landing-screen');
+                    bgMusic.pause();
+                    isMusicPlaying = false;
+                    musicToggle.innerHTML = '<i class="fas fa-music"></i>';
+                });
+                
+                // Navigation buttons
+                prevBtn.addEventListener('click', () => {
+                    if (currentScreenIndex > 1) {
+                        const prevScreen = screenIds[currentScreenIndex - 1];
+                        changeScreen(prevScreen);
+                    }
+                });
+                
+                nextBtn.addEventListener('click', () => {
+                    if (currentScreenIndex > 0 && currentScreenIndex < screenIds.length - 1) {
+                        const nextScreen = screenIds[currentScreenIndex + 1];
+                        changeScreen(nextScreen);
+                    }
+                });
+                
+                // Keyboard navigation for desktop
+                document.addEventListener('keydown', (e) => {
+                    // Left arrow or A key for previous
+                    if ((e.key === 'ArrowLeft' || e.key === 'a') && currentScreenIndex > 1) {
+                        const prevScreen = screenIds[currentScreenIndex - 1];
+                        changeScreen(prevScreen);
+                    }
+                    // Right arrow or D key for next
+                    else if ((e.key === 'ArrowRight' || e.key === 'd') && currentScreenIndex < screenIds.length - 1) {
+                        const nextScreen = screenIds[currentScreenIndex + 1];
+                        changeScreen(nextScreen);
+                    }
+                    // Escape to close response message
+                    else if (e.key === 'Escape' && responseMessage.classList.contains('active')) {
+                        responseMessage.classList.remove('active');
+                    }
+                });
+                
+                // Handle window resize
+                window.addEventListener('resize', () => {
+                    // Recreate heart rain if on final screen
+                    if (currentScreenIndex === screenIds.length - 1) {
+                        createHeartRain();
+                    }
+                });
+            }
+            
+            // Initialize the app
+            init();
+        });
+    </script>
+</body>
+</html>
